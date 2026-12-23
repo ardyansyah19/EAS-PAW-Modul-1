@@ -97,17 +97,7 @@ function validateBinaryVersion(...command) {
   let stdout;
   try {
     stdout = child_process.execFileSync(command.shift(), command, {
-      // Without this, this install script strangely crashes with the error
-      // "EACCES: permission denied, write" but only on Ubuntu Linux when node is
-      // installed from the Snap Store. This is not a problem when you download
-      // the official version of node. The problem appears to be that stderr
-      // (i.e. file descriptor 2) isn't writable?
-      //
-      // More info:
-      // - https://snapcraft.io/ (what the Snap Store is)
-      // - https://nodejs.org/dist/ (download the official version of node)
-      // - https://github.com/evanw/esbuild/issues/1711#issuecomment-1027554035
-      //
+      
       stdio: "pipe"
     }).toString().trim();
   } catch (err) {
